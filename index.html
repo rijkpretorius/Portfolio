@@ -168,6 +168,26 @@
     }
     .copy-btn:hover{background:#2a2a2a;border-color:#3a3a3a;}
 
+    /* Sections */
+    .projects-section + .projects-section{margin-top:48px;}
+    .section-title{
+      margin:0 0 18px;
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:1.5px;
+      color:var(--muted);
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .section-title::after{
+      content:"";
+      flex:1;
+      height:1px;
+      background:var(--card-border);
+    }
+
     /* Projects grid */
     .projects-grid{
       display:grid;
@@ -182,10 +202,39 @@
       padding:22px;
       min-height:150px;
     }
+    .card--wip{
+      border-style:dashed;
+    }
     .card-head{
       display:flex;
       justify-content:space-between;
       align-items:center;
+      gap:12px;
+    }
+    .card-head-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+    .wip-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:11px;
+      color:var(--muted);
+      background:var(--tag-bg);
+      border:1px dashed var(--card-border);
+      border-radius:5px;
+      padding:3px 8px;
+      white-space:nowrap;
+    }
+    .wip-dot{
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:#d97706;
+      flex-shrink:0;
     }
     .project-title{font-weight:700;font-size:15px;}
     .card-repo{
@@ -265,7 +314,9 @@
     </header>
 
     <main>
-      <div class="projects-grid">
+      <section class="projects-section" aria-labelledby="projects-heading">
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <div class="projects-grid">
         <!-- Project card 1 -->
         <article class="card">
           <div class="card-head">
@@ -313,7 +364,43 @@
             <span class="tag">Android Studio</span>
           </div>
          </article>
-      </div>
+        </div>
+      </section>
+
+      <section class="projects-section" aria-labelledby="wip-heading">
+        <h2 class="section-title" id="wip-heading">In Progress</h2>
+        <div class="projects-grid">
+          <!-- WIP card 1 -->
+          <article class="card card--wip">
+            <div class="card-head">
+              <div class="project-title">In-Progress Project 1</div>
+              <div class="card-head-actions">
+                <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
+                <!-- Optional: add .card-repo link here if the repo is public -->
+              </div>
+            </div>
+            <div class="project-desc">Short description of what you're currently building and what problem it solves.</div>
+            <div class="project-tags">
+              <span class="tag">python</span>
+              <span class="tag">data</span>
+            </div>
+          </article>
+
+          <!-- WIP card 2 -->
+          <article class="card card--wip">
+            <div class="card-head">
+              <div class="project-title">In-Progress Project 2</div>
+              <div class="card-head-actions">
+                <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
+              </div>
+            </div>
+            <div class="project-desc">Short description of your second work-in-progress project and current focus.</div>
+            <div class="project-tags">
+              <span class="tag">stack</span>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
   </div>
 
