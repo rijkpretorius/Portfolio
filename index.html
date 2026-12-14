@@ -85,6 +85,12 @@
       transition: background .15s ease, border-color .15s ease, color .15s ease;
     }
 
+    .about-btn--sm {
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+    }
+
     .about-btn:hover {
       background: #1c1c1c;
       border-color: #3a3a3a;
@@ -124,6 +130,21 @@
       transform: translateX(-50%);
       border: 6px solid transparent;
       border-bottom-color: var(--card-border);
+    }
+
+    .about-popover--left {
+      left: 0;
+      transform: translateY(-4px);
+      width: 320px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .about-popover--left.open {
+      transform: translateY(0);
+    }
+
+    .about-popover--left::before {
+      left: 10px;
     }
 
     .about-popover p {
@@ -235,23 +256,28 @@
       margin-top: 48px;
     }
 
+    .section-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
+    }
+
     .section-title {
-      margin: 0 0 18px;
+      margin: 0;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--card-border);
     }
 
     /* Projects grid */
@@ -354,6 +380,19 @@
       .projects-grid {
         grid-template-columns: 1fr;
       }
+
+      .section-head .about-wrap {
+        position: static;
+      }
+
+      .about-popover--left {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .about-popover--left::before {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -364,7 +403,7 @@
       <div class="name-row">
         <h1>Rijk Pretorius</h1>
         <span class="about-wrap">
-          <button type="button" class="about-btn" id="about-toggle" aria-label="About" title="About"
+          <button type="button" class="about-btn" id="about-toggle" data-popover="about-popover" aria-label="About" title="About"
             aria-expanded="false">?</button>
           <div class="about-popover" id="about-popover" role="dialog" aria-label="About Rijk Pretorius">
             <p>Hey! I'm a Computer Science and Statistics graduate who loves building
@@ -391,7 +430,7 @@
           </svg>
         </a>
         <span class="email-wrap">
-          <a href="#" id="email-toggle" aria-label="Email" title="Email" aria-expanded="false" role="button">
+          <a href="#" id="email-toggle" data-popover="email-popover" aria-label="Email" title="Email" aria-expanded="false" role="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -408,7 +447,9 @@
 
     <main>
       <section class="projects-section" aria-labelledby="projects-heading">
-        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <div class="section-head">
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+        </div>
         <div class="projects-grid">
           <!-- Project card 1 -->
           <article class="card">
@@ -422,8 +463,8 @@
                 </svg>
               </a>
             </div>
-            <div class="project-desc">A simulated prediction market application designed for students at Nelson Mandela
-              University, developed as a third-year group project.</div>
+            <div class="project-desc">A simulated prediction market application for Nelson Mandela University students,
+              developed as a third-year group project.</div>
             <div class="project-tags">
               <span class="tag">javascript</span>
               <span class="tag">html</span>
@@ -441,8 +482,8 @@
                 </svg>
               </a>
             </div>
-            <div class="project-desc">A simple demonstration of server-client connections using Java, completed as part
-              of university coursework</div>
+            <div class="project-desc">A simple demonstration of server-client connections in Java, completed as
+              university coursework.</div>
             <div class="project-tags">
               <span class="tag">java</span>
             </div>
@@ -459,8 +500,8 @@
                 </svg>
               </a>
             </div>
-            <div class="project-desc">A client-server implementation for managing a sports club, built with Java and
-              utilizing socket programming. Completed as exam practice.</div>
+            <div class="project-desc">A Java client-server application for managing a sports club using socket
+              programming, completed as exam practice.</div>
             <div class="project-tags">
               <span class="tag">java</span>
               <span class="tag">Android Studio</span>
@@ -470,19 +511,30 @@
       </section>
 
       <section class="projects-section" aria-labelledby="wip-heading">
-        <h2 class="section-title" id="wip-heading">In Progress</h2>
+        <div class="section-head">
+          <h2 class="section-title" id="wip-heading">In Progress</h2>
+          <span class="about-wrap">
+            <button type="button" class="about-btn about-btn--sm" id="wip-toggle" data-popover="wip-popover"
+              aria-label="About in-progress projects" title="About in-progress projects" aria-expanded="false">?</button>
+            <div class="about-popover about-popover--left" id="wip-popover" role="dialog"
+              aria-label="About in-progress projects">
+              <p>Projects I'm actively working on. They don't have finished demos or public repos yet, but feel free
+                to ask me about the ideas, design, or progress.</p>
+            </div>
+          </span>
+        </div>
         <div class="projects-grid">
           <!-- WIP card 1 -->
           <article class="card card--wip">
             <div class="card-head">
-              <div class="project-title">Chess Planning/Preparion Application</div>
+              <div class="project-title">Chess Planning/Preparation Application</div>
               <div class="card-head-actions">
                 <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
                 <!-- Optional: add .card-repo link here if the repo is public -->
               </div>
             </div>
-            <div class="project-desc">A tree based planner allowing for planning for multiple possibilities (i.e
-              opponent moves), including features for writing notes as well as visualising the chess board.</div>
+            <div class="project-desc">A tree-based planner for preparing multiple possibilities (such as opponent moves),
+              with note-taking and chess board visualisation.</div>
             <div class="project-tags">
               <span class="tag">Java</span>
             </div>
@@ -496,8 +548,8 @@
                 <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
               </div>
             </div>
-            <div class="project-desc">A statistical model aiming to predict points scored by players in the FPL
-              minigame, as well as an optimal team selection algorithm.</div>
+            <div class="project-desc">A statistical model for predicting player points in FPL, paired with an optimal team
+              selection algorithm.</div>
             <div class="project-tags">
               <span class="tag">Python</span>
               <span class="tag">pandas</span>
@@ -510,28 +562,44 @@
 
   <script>
     (function () {
-      var toggle = document.getElementById('email-toggle');
-      var popover = document.getElementById('email-popover');
       var copyBtn = document.getElementById('copy-email');
       var emailText = document.getElementById('email-address').textContent.trim();
-
-      function openPopover() {
-        popover.classList.add('open');
-        toggle.setAttribute('aria-expanded', 'true');
-      }
-      function closePopover() {
-        popover.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        copyBtn.textContent = 'Copy';
-      }
-
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (popover.classList.contains('open')) {
-          closePopover();
-        } else {
-          openPopover();
+      var popovers = Array.prototype.map.call(
+        document.querySelectorAll('[data-popover]'),
+        function (toggle) {
+          return {
+            toggle: toggle,
+            popover: document.getElementById(toggle.getAttribute('data-popover'))
+          };
         }
+      );
+
+      function closeItem(item) {
+        item.popover.classList.remove('open');
+        item.toggle.setAttribute('aria-expanded', 'false');
+        if (item.popover.id === 'email-popover') {
+          copyBtn.textContent = 'Copy';
+        }
+      }
+
+      function closeAll(except) {
+        popovers.forEach(function (item) {
+          if (item !== except) closeItem(item);
+        });
+      }
+
+      popovers.forEach(function (item) {
+        item.toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          var isOpen = item.popover.classList.contains('open');
+          closeAll(isOpen ? null : item);
+          if (isOpen) {
+            closeItem(item);
+          } else {
+            item.popover.classList.add('open');
+            item.toggle.setAttribute('aria-expanded', 'true');
+          }
+        });
       });
 
       copyBtn.addEventListener('click', function () {
@@ -556,45 +624,16 @@
         }
       });
 
-      // Close when clicking outside
       document.addEventListener('click', function (e) {
-        if (!popover.contains(e.target) && !toggle.contains(e.target)) {
-          closePopover();
-        }
+        popovers.forEach(function (item) {
+          if (!item.popover.contains(e.target) && !item.toggle.contains(e.target)) {
+            closeItem(item);
+          }
+        });
       });
-      // Close on Escape
+
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closePopover();
-      });
-    })();
-
-    // About popover
-    (function () {
-      var aboutToggle = document.getElementById('about-toggle');
-      var aboutPopover = document.getElementById('about-popover');
-
-      function closeAbout() {
-        aboutPopover.classList.remove('open');
-        aboutToggle.setAttribute('aria-expanded', 'false');
-      }
-
-      aboutToggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        if (aboutPopover.classList.contains('open')) {
-          closeAbout();
-        } else {
-          aboutPopover.classList.add('open');
-          aboutToggle.setAttribute('aria-expanded', 'true');
-        }
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!aboutPopover.contains(e.target) && !aboutToggle.contains(e.target)) {
-          closeAbout();
-        }
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeAbout();
+        if (e.key === 'Escape') closeAll(null);
       });
     })();
   </script>
