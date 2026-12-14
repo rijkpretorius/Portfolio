@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,7 +8,7 @@
   <meta name="description" content="Rijk Pretorius — portfolio." />
 
   <style>
-    :root{
+    :root {
       --bg: #050505;
       --card: #111111;
       --card-border: #262626;
@@ -17,269 +18,358 @@
       --mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
     }
 
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background:var(--bg);
-      color:var(--text);
-      font-family:var(--mono);
-      line-height:1.5;
-      padding:56px 20px;
+    * {
+      box-sizing: border-box
     }
 
-    .container{width:100%;max-width:900px;margin:0 auto;}
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.5;
+      padding: 56px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
     /* Header */
-    .site-header{text-align:center;margin-bottom:56px;}
-    .name-row{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:12px;
+    .site-header {
+      text-align: center;
+      margin-bottom: 56px;
     }
-    .site-header h1{
-      margin:0;
-      font-size:30px;
-      font-weight:700;
-      letter-spacing:1px;
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     /* About button + popover */
-    .about-wrap{position:relative;display:inline-flex;}
-    .about-btn{
-      width:28px;
-      height:28px;
-      display:grid;
-      place-items:center;
-      border-radius:50%;
-      background:var(--card);
-      border:1px solid var(--card-border);
-      color:var(--muted);
-      font-family:var(--mono);
-      font-size:15px;
-      font-weight:700;
-      cursor:pointer;
-      padding:0;
-      transition:background .15s ease, border-color .15s ease, color .15s ease;
-    }
-    .about-btn:hover{background:#1c1c1c;border-color:#3a3a3a;color:var(--text);}
-    .about-popover{
-      position:absolute;
-      top:calc(100% + 12px);
-      left:50%;
-      transform:translateX(-50%) translateY(-4px);
-      display:none;
-      width:340px;
-      max-width:80vw;
-      padding:16px 18px;
-      background:var(--card);
-      border:1px solid var(--card-border);
-      border-radius:10px;
-      box-shadow:0 8px 24px rgba(0,0,0,0.5);
-      z-index:10;
-      opacity:0;
-      text-align:left;
-      transition:opacity .12s ease, transform .12s ease;
-    }
-    .about-popover.open{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
-    .about-popover::before{
-      content:"";
-      position:absolute;
-      bottom:100%;
-      left:50%;
-      transform:translateX(-50%);
-      border:6px solid transparent;
-      border-bottom-color:var(--card-border);
-    }
-    .about-popover p{
-      margin:0;
-      font-size:13px;
-      color:var(--muted);
-      line-height:1.6;
-    }
-    .site-header .subtitle{
-      margin-top:8px;
-      color:var(--muted);
-      font-size:13px;
+    .about-wrap {
+      position: relative;
+      display: inline-flex;
     }
 
-    .socials{
-      display:flex;
-      justify-content:center;
-      gap:12px;
-      margin-top:22px;
+    .about-btn {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
     }
-    .socials a{
-      width:38px;
-      height:38px;
-      display:grid;
-      place-items:center;
-      border-radius:8px;
-      background:var(--card);
-      border:1px solid var(--card-border);
-      color:var(--text);
-      transition:background .15s ease, border-color .15s ease;
+
+    .about-btn:hover {
+      background: #1c1c1c;
+      border-color: #3a3a3a;
+      color: var(--text);
     }
-    .socials a:hover{background:#1c1c1c;border-color:#3a3a3a;}
-    .socials svg{width:18px;height:18px;}
+
+    .about-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      display: none;
+      width: 340px;
+      max-width: 80vw;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      opacity: 0;
+      text-align: left;
+      transition: opacity .12s ease, transform .12s ease;
+    }
+
+    .about-popover.open {
+      display: block;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .about-popover::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-bottom-color: var(--card-border);
+    }
+
+    .about-popover p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .site-header .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .socials a {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .socials a:hover {
+      background: #1c1c1c;
+      border-color: #3a3a3a;
+    }
+
+    .socials svg {
+      width: 18px;
+      height: 18px;
+    }
 
     /* Email popover */
-    .email-wrap{position:relative;}
-    .email-popover{
-      position:absolute;
-      top:calc(100% + 10px);
-      left:50%;
-      transform:translateX(-50%) translateY(-4px);
-      display:none;
-      align-items:center;
-      gap:10px;
-      padding:8px 8px 8px 12px;
-      background:var(--card);
-      border:1px solid var(--card-border);
-      border-radius:8px;
-      white-space:nowrap;
-      box-shadow:0 8px 24px rgba(0,0,0,0.5);
-      z-index:10;
-      opacity:0;
-      transition:opacity .12s ease, transform .12s ease;
+    .email-wrap {
+      position: relative;
     }
-    .email-popover.open{display:flex;opacity:1;transform:translateX(-50%) translateY(0);}
-    .email-popover::before{
-      content:"";
-      position:absolute;
-      bottom:100%;
-      left:50%;
-      transform:translateX(-50%);
-      border:6px solid transparent;
-      border-bottom-color:var(--card-border);
+
+    .email-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 12px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity .12s ease, transform .12s ease;
     }
-    .email-popover .email-text{font-size:13px;color:var(--text);}
-    .copy-btn{
-      font-family:var(--mono);
-      font-size:12px;
-      color:var(--text);
-      background:var(--tag-bg);
-      border:1px solid var(--card-border);
-      border-radius:6px;
-      padding:5px 10px;
-      cursor:pointer;
-      transition:background .15s ease, border-color .15s ease;
+
+    .email-popover.open {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
-    .copy-btn:hover{background:#2a2a2a;border-color:#3a3a3a;}
+
+    .email-popover::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-bottom-color: var(--card-border);
+    }
+
+    .email-popover .email-text {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      background: var(--tag-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #2a2a2a;
+      border-color: #3a3a3a;
+    }
 
     /* Sections */
-    .projects-section + .projects-section{margin-top:48px;}
-    .section-title{
-      margin:0 0 18px;
-      font-size:12px;
-      font-weight:700;
-      text-transform:uppercase;
-      letter-spacing:1.5px;
-      color:var(--muted);
-      display:flex;
-      align-items:center;
-      gap:12px;
+    .projects-section+.projects-section {
+      margin-top: 48px;
     }
-    .section-title::after{
-      content:"";
-      flex:1;
-      height:1px;
-      background:var(--card-border);
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
     }
 
     /* Projects grid */
-    .projects-grid{
-      display:grid;
-      grid-template-columns:repeat(2, 1fr);
-      gap:20px;
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
-    .card{
-      background:var(--card);
-      border:1px solid var(--card-border);
-      border-radius:10px;
-      padding:22px;
-      min-height:150px;
-    }
-    .card--wip{
-      border-style:dashed;
-    }
-    .card-head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-    }
-    .card-head-actions{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      flex-shrink:0;
-    }
-    .wip-badge{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      font-size:11px;
-      color:var(--muted);
-      background:var(--tag-bg);
-      border:1px dashed var(--card-border);
-      border-radius:5px;
-      padding:3px 8px;
-      white-space:nowrap;
-    }
-    .wip-dot{
-      width:6px;
-      height:6px;
-      border-radius:50%;
-      background:#d97706;
-      flex-shrink:0;
-    }
-    .project-title{font-weight:700;font-size:15px;}
-    .card-repo{
-      display:grid;
-      place-items:center;
-      color:var(--muted);
-      transition:color .15s ease;
-    }
-    .card-repo:hover{color:var(--text);}
-    .card-repo svg{width:18px;height:18px;}
-    .project-desc{
-      color:var(--muted);
-      font-size:13px;
-      margin-top:12px;
-    }
-    .project-tags{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin-top:16px;
-    }
-    .tag{
-      font-size:11px;
-      padding:4px 8px;
-      border-radius:5px;
-      background:var(--tag-bg);
-      color:var(--muted);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 22px;
+      min-height: 150px;
     }
 
-    @media (max-width:640px){
-      .projects-grid{grid-template-columns:1fr;}
+    .card--wip {
+      border-style: dashed;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .wip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--tag-bg);
+      border: 1px dashed var(--card-border);
+      border-radius: 5px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .wip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d97706;
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .card-repo {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: color .15s ease;
+    }
+
+    .card-repo:hover {
+      color: var(--text);
+    }
+
+    .card-repo svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+
+    @media (max-width:640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <header class="site-header">
       <div class="name-row">
         <h1>Rijk Pretorius</h1>
         <span class="about-wrap">
-          <button type="button" class="about-btn" id="about-toggle" aria-label="About" title="About" aria-expanded="false">?</button>
+          <button type="button" class="about-btn" id="about-toggle" aria-label="About" title="About"
+            aria-expanded="false">?</button>
           <div class="about-popover" id="about-popover" role="dialog" aria-label="About Rijk Pretorius">
-            <p>Hey! I'm a Computer Science and Statistics graduate who loves building 
-              software and digging into data to uncover useful insights. Whether I'm coding applications 
-              or modeling datasets, I enjoy solving problems at the intersection of tech and analytics. 
+            <p>Hey! I'm a Computer Science and Statistics graduate who loves building
+              software and digging into data to uncover useful insights. Whether I'm coding applications
+              or modeling datasets, I enjoy solving problems at the intersection of tech and analytics.
               Outside of work, I'm usually following sports, especially football, rugby, and cricket.</p>
           </div>
         </span>
@@ -289,20 +379,23 @@
       <div class="socials">
         <a href="https://github.com/rijkpretorius" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+            <path
+              d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
           </svg>
         </a>
         <a href="https://www.linkedin.com/in/rijk-pretorius-7b3b3436a/
 " aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
           </svg>
         </a>
         <span class="email-wrap">
           <a href="#" id="email-toggle" aria-label="Email" title="Email" aria-expanded="false" role="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-10 6L2 7"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-10 6L2 7" />
             </svg>
           </a>
           <div class="email-popover" id="email-popover">
@@ -317,53 +410,62 @@
       <section class="projects-section" aria-labelledby="projects-heading">
         <h2 class="section-title" id="projects-heading">Projects</h2>
         <div class="projects-grid">
-        <!-- Project card 1 -->
-        <article class="card">
-          <div class="card-head">
-            <div class="project-title">Madibets</div>
-            <a class="card-repo" href="https://github.com/SiwaRanzel/MadiBets" target="_blank" rel="noopener" aria-label="Madibets GitHub repository" title="View on GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="project-desc">A simulated prediction market application designed for students at Nelson Mandela University, developed as a third-year group project.</div>
-          <div class="project-tags">
-            <span class="tag">javascript</span>
-            <span class="tag">html</span>
-          </div>
-        </article>
-         <!-- Project card 2 -->
-        <article class="card">
-          <div class="card-head">
-            <div class="project-title">Simple Networking Demo</div>
-            <a class="card-repo" href="https://github.com/rijkpretorius/NetworkTask.git" target="_blank" rel="noopener" aria-label="Simple Networking Demo GitHub repository" title="View on GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="project-desc">A simple demonstration of server-client connections using Java, completed as part of university coursework</div>
-          <div class="project-tags">
-            <span class="tag">java</span>
-          </div>
-        </article>
-        <!-- Project card 3 -->
-         <article class="card">
-          <div class="card-head">
-            <div class="project-title">SportsClub-Client-Server</div>
-            <a class="card-repo" href="https://github.com/rijkpretorius/SportsClub-Client-Server.git" target="_blank" rel="noopener" aria-label="SportsClub-Client-Server GitHub repository" title="View on GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="project-desc">A client-server implementation for managing a sports club, built with Java and utilizing socket programming. Completed as exam practice.</div>
-          <div class="project-tags">
-            <span class="tag">java</span>
-            <span class="tag">Android Studio</span>
-          </div>
-         </article>
+          <!-- Project card 1 -->
+          <article class="card">
+            <div class="card-head">
+              <div class="project-title">Madibets</div>
+              <a class="card-repo" href="https://github.com/SiwaRanzel/MadiBets" target="_blank" rel="noopener"
+                aria-label="Madibets GitHub repository" title="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+                </svg>
+              </a>
+            </div>
+            <div class="project-desc">A simulated prediction market application designed for students at Nelson Mandela
+              University, developed as a third-year group project.</div>
+            <div class="project-tags">
+              <span class="tag">javascript</span>
+              <span class="tag">html</span>
+            </div>
+          </article>
+          <!-- Project card 2 -->
+          <article class="card">
+            <div class="card-head">
+              <div class="project-title">Simple Networking Demo</div>
+              <a class="card-repo" href="https://github.com/rijkpretorius/NetworkTask.git" target="_blank"
+                rel="noopener" aria-label="Simple Networking Demo GitHub repository" title="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+                </svg>
+              </a>
+            </div>
+            <div class="project-desc">A simple demonstration of server-client connections using Java, completed as part
+              of university coursework</div>
+            <div class="project-tags">
+              <span class="tag">java</span>
+            </div>
+          </article>
+          <!-- Project card 3 -->
+          <article class="card">
+            <div class="card-head">
+              <div class="project-title">SportsClub-Client-Server</div>
+              <a class="card-repo" href="https://github.com/rijkpretorius/SportsClub-Client-Server.git" target="_blank"
+                rel="noopener" aria-label="SportsClub-Client-Server GitHub repository" title="View on GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+                </svg>
+              </a>
+            </div>
+            <div class="project-desc">A client-server implementation for managing a sports club, built with Java and
+              utilizing socket programming. Completed as exam practice.</div>
+            <div class="project-tags">
+              <span class="tag">java</span>
+              <span class="tag">Android Studio</span>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -373,30 +475,32 @@
           <!-- WIP card 1 -->
           <article class="card card--wip">
             <div class="card-head">
-              <div class="project-title">In-Progress Project 1</div>
+              <div class="project-title">Chess Planning/Preparion Application</div>
               <div class="card-head-actions">
                 <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
                 <!-- Optional: add .card-repo link here if the repo is public -->
               </div>
             </div>
-            <div class="project-desc">Short description of what you're currently building and what problem it solves.</div>
+            <div class="project-desc">A tree based planner allowing for planning for multiple possibilities (i.e
+              opponent moves), including features for writing notes as well as visualising the chess board.</div>
             <div class="project-tags">
-              <span class="tag">python</span>
-              <span class="tag">data</span>
+              <span class="tag">Java</span>
             </div>
           </article>
 
           <!-- WIP card 2 -->
           <article class="card card--wip">
             <div class="card-head">
-              <div class="project-title">In-Progress Project 2</div>
+              <div class="project-title">Fantasy Premier League Statistical Model</div>
               <div class="card-head-actions">
                 <span class="wip-badge"><span class="wip-dot" aria-hidden="true"></span>wip</span>
               </div>
             </div>
-            <div class="project-desc">Short description of your second work-in-progress project and current focus.</div>
+            <div class="project-desc">A statistical model aiming to predict points scored by players in the FPL
+              minigame, as well as an optimal team selection algorithm.</div>
             <div class="project-tags">
-              <span class="tag">stack</span>
+              <span class="tag">Python</span>
+              <span class="tag">pandas</span>
             </div>
           </article>
         </div>
@@ -447,7 +551,7 @@
           tmp.style.opacity = '0';
           document.body.appendChild(tmp);
           tmp.select();
-          try { document.execCommand('copy'); done(); } catch (err) {}
+          try { document.execCommand('copy'); done(); } catch (err) { }
           document.body.removeChild(tmp);
         }
       });
@@ -495,4 +599,5 @@
     })();
   </script>
 </body>
+
 </html>
